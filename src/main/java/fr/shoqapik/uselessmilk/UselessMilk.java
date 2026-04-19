@@ -9,11 +9,11 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.entity.living.LivingEntityUseItemEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
 import org.slf4j.Logger;
 
 @Mod(UselessMilk.MODID)
@@ -22,8 +22,8 @@ public class UselessMilk {
     public static final String MODID = "uselessmilk";
     private static final Logger LOGGER = LogUtils.getLogger();
 
-    public UselessMilk() {
-        MinecraftForge.EVENT_BUS.register(this);
+    public UselessMilk(IEventBus modEventBus) {
+        NeoForge.EVENT_BUS.register(this);
         LOGGER.info("[UselessMilk] Mod initialized.");
     }
 
